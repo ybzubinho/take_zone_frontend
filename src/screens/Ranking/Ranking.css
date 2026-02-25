@@ -1,0 +1,2875 @@
+/* Ranking Page Styles */
+.ranking-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+  margin-bottom: 20px;
+  min-height: 100vh;
+  color: #fff;
+  padding-bottom: 120px; /* Increased bottom padding to ensure content is fully visible */
+}
+
+/* Desktop/tablet: lock page scroll; only ranking center scrolls */
+@media(min-width: 901px){
+  .app-content {
+    height: calc(100vh - 60px); /* Account for navbar height */
+    overflow: hidden;
+  }
+  .ranking-container {
+    height: 100%;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+  .ranking-main.dual-columns {
+    flex: 1 1 auto;
+    overflow: hidden; /* Changed from auto to hidden since columns now handle scrolling */
+    padding-bottom: 0; /* Remove bottom padding since columns handle their own scrolling */
+    min-height: 0; /* Allow flex item to shrink below content size */
+    height: calc(100vh - 140px); /* Account for header height to ensure full content visibility */
+    /* Hide scrollbar */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+  }
+  .ranking-main.dual-columns::-webkit-scrollbar { 
+    display: none; /* WebKit browsers */
+  }
+}
+
+/* Page Header */
+.ranking-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  margin-right: 30px;
+  gap: 12px;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  padding: 0px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.back-btn svg {
+  width: 23px;
+  height: 23px;
+}
+
+.back-btn:hover {
+  color: #ffffff;
+  background: rgba(255,255,255,0.06);
+}
+
+.header-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 30px;
+  margin: 0 auto;
+}
+
+.ranking-title {
+  font-size: 2rem; /* larger like screenshot */
+  font-weight: 500;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 0.5px; /* slight positive spacing to mimic all-caps */
+  text-align: center;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  margin-left: 35px;
+  gap: 14px;
+}
+
+.info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.archive-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.archive-icon:hover {
+  color: #f97316;
+  transform: scale(1.1);
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px !important;
+  justify-content: flex-start;
+  margin-left: auto;
+  margin-bottom: -30px;
+  position: relative;
+  z-index: 1;
+}
+
+.header-lock-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  margin-bottom: 4px;
+  margin-top: 0;
+}
+
+.lock-date-label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #fff;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.lock-timer {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+.desktop-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 0;
+  margin-top: 0;
+}
+
+.desktop-action-btn.share-btn {
+  border-radius: 5px;
+    padding: 10px 13px;
+    color: #5B91D7;
+    background: #070A37;
+    max-height: 40px;
+}
+
+.desktop-action-btn.share-btn svg {
+  width: 17px;
+}
+
+/* Edit/View Toggle */
+.edit-toggle {
+  position: relative;
+  top: auto;
+  left: auto;
+  z-index: 1000;
+}
+
+.toggle-switch {
+  position: relative;
+  display: flex;
+  background: #1a1f2e;
+  border-radius: 12px;
+  padding: 4px;
+  width: 120px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 0;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.toggle-btn.active {
+  color: #212529;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 56px;
+  height: 32px;
+  background: #fff;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-knob.view-mode {
+  transform: translateX(56px);
+}
+
+/* Submit Button in Header */
+.submit-btn-header {
+  background: #6b7280;
+  border: none;
+  color: #9ca3af;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: all 0.3s ease;
+}
+
+.submit-btn-header.active {
+  background: #3b82f6;
+  color: #fff;
+  cursor: pointer;
+}
+
+.submit-btn-header.active:hover {
+  background: #2563eb;
+}
+
+/* View Selection Buttons */
+.view-selection {
+  display: flex;
+  gap: 6px;
+  /* margin-bottom: 24px; */
+  padding: 0 4px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.view-btn {
+  background: #343a40;
+  border: none;
+  color: #a3a3a3;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 90px;
+  white-space: nowrap;
+}
+
+.view-btn.active {
+  background: #007bff;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.view-btn.submit-btn {
+  background: #343a40;
+  color: #a3a3a3;
+}
+
+.view-btn.submit-btn.active {
+  background: #007bff;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.view-btn.submit-btn.inactive {
+  background: #343a40;
+  color: #a3a3a3;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.view-btn:hover:not(.active):not(.inactive) {
+  background: #495057;
+  transform: translateY(-1px);
+}
+
+/* Tier Section */
+.tier-section {
+  margin-bottom: 16px;
+  touch-action: pan-y; /* Allow vertical scrolling on mobile */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+/* Ensure last tier has proper bottom spacing */
+.tier-section:last-child {
+  margin-bottom: 20px; /* Reduced since column-content now has padding-bottom */
+}
+
+/* Average Separator */
+.average-separator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0;
+  padding: 8px 0;
+  width: 100%;
+  gap: 12px;
+}
+
+.average-separator-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+  max-width: 200px;
+}
+
+.average-separator-text {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Info Tooltip Modal */
+.info-tooltip-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.info-tooltip {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.info-tooltip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.info-tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.info-tooltip-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.info-tooltip-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.info-tooltip-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.info-tooltip-content {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+.info-tooltip-content p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .info-tooltip {
+    padding: 24px;
+    margin: 16px;
+    max-width: calc(100vw - 32px);
+  }
+  
+  .info-tooltip-title {
+    font-size: 18px;
+  }
+  
+  .info-tooltip-content p {
+    font-size: 14px;
+  }
+}
+
+.tier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--tier-color, #6c757d);
+  margin-bottom: 12px;
+  box-shadow: 0 4px 32px 0 rgba(36, 99, 235, 0.18);
+  border: 1.5px solid #f9731633;
+  position: relative;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.tier-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tier-number {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tier-name {
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.reorder-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reorder-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.player-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* FIXED: Players List - Anti-flickering optimizations for drag and drop */
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  touch-action: pan-y; /* Allow vertical scrolling on mobile */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  /* FIXED: Performance optimizations to prevent flickering */
+  transform: translateZ(0); /* Force hardware acceleration */
+  /* FIXED: Remove will-change: contents as it causes layout recalculations and flickering */
+  contain: layout style paint; /* Optimize rendering */
+  /* FIXED: Prevent layout shifts that could cause flickering */
+  will-change: auto; /* Only set to 'transform' during drag via inline styles */
+}
+
+/* FIXED: DnD visuals - Ultra-optimized to prevent flickering when moving between tiers */
+.dnd-insert-indicator {
+  height: 3px;
+  background: #6FB6FF;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(111, 182, 255, 0.8);
+  /* FIXED: Very fast transition to prevent flickering but still provide smooth appearance */
+  transition: opacity 0.05s ease, transform 0.05s ease; /* Ultra-fast transition */
+  will-change: opacity, transform; /* Optimize for opacity and transform changes */
+  /* FIXED: Force hardware acceleration for smooth rendering */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  /* FIXED: Prevent layout shifts */
+  contain: layout style paint;
+}
+
+.dnd-endzone {
+  height: 6px;
+}
+
+/* FIXED: Optimized tier target styling to prevent flickering */
+.dnd-tier-target .tier-header {
+  outline: 2px dashed rgba(111, 182, 255, 0.6);
+  outline-offset: 4px;
+  /* FIXED: Instant outline change to prevent flickering */
+  transition: outline-color 0.05s ease; /* Very fast transition */
+  /* FIXED: Force hardware acceleration */
+  transform: translateZ(0);
+  will-change: outline-color;
+}
+
+/* FIXED: Anti-flickering dragging state - instant opacity change with no transitions */
+/* The DragOverlay shows the dragged card, while the original maintains layout space */
+/* This prevents blank gaps and ensures smooth, flicker-free movement */
+.player-card.dnd-dragging {
+  opacity: 0.2 !important; /* FIXED: Lower opacity (0.2) for less visual distraction on desktop */
+  visibility: visible !important; /* FIXED: Keep visible to maintain layout space */
+  transition: none !important; /* FIXED: Disable ALL transitions to prevent flickering */
+  pointer-events: none !important; /* Prevent interaction with dragging card */
+  /* FIXED: Force hardware acceleration for smooth transforms */
+  transform: translateZ(0);
+  will-change: transform;
+  /* The transform from useSortable will handle the visual movement */
+}
+
+/* FIXED: Mobile-specific optimization for better touch feedback */
+@media (max-width: 768px) {
+  .player-card.dnd-dragging {
+    opacity: 0.3 !important; /* Slightly higher opacity on mobile for better visibility during touch drag */
+  }
+}
+
+/* FIXED: Aggressively prevent all animations and transitions during drag to eliminate flickering */
+.player-card.dnd-dragging,
+.player-card.dnd-dragging * {
+  transition: none !important;
+  animation: none !important;
+  /* FIXED: Disable any CSS transitions that might cause flickering */
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  -o-transition: none !important;
+}
+
+/* FIXED: Anti-flickering drag overlay - let dnd-kit handle all transforms */
+/* The overlay follows the cursor precisely without conflicting transforms */
+.player-card.overlay {
+  opacity: 1 !important; /* FIXED: Full opacity for clear visual feedback */
+  transition: none !important; /* FIXED: No transitions - overlay follows cursor directly */
+  will-change: transform; /* Optimize for transform animations */
+  pointer-events: none; /* Don't interfere with drag events */
+  z-index: 1001; /* Above all other content */
+  /* @dnd-kit automatically positions this at cursor location */
+  /* FIXED: Don't apply scale transform - let dnd-kit handle all positioning */
+  /* Applying our own transform conflicts with dnd-kit's transform and causes flickering */
+  transform-origin: center center;
+  /* FIXED: Enhanced shadow for better visual feedback during drag */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(111, 182, 255, 0.8);
+  /* FIXED: Force hardware acceleration for smooth rendering */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* FIXED: Prevent any layout shifts that could cause flickering */
+  contain: layout style paint;
+}
+
+/* FIXED: Player Card - Anti-flickering optimizations for smooth drag and drop */
+.player-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-secondary) 50%, var(--color-bg) 100%);
+  border-radius: 22px;
+  padding: 12px 16px;
+  gap: 12px;
+  /* FIXED: Remove opacity from transition to prevent flickering during drag */
+  /* Only transition visual properties that don't conflict with drag operations */
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: grab; /* FIXED: Use grab cursor to indicate draggable */
+  border: 1.5px solid #f9731633;
+  box-shadow: 0 4px 32px 0 rgba(36, 99, 235, 0.18);
+  position: relative;
+  overflow: hidden;
+  /* FIXED: CRITICAL - Allow scrolling by default, only block when actively dragging */
+  /* touch-action: pan-y allows vertical scrolling, which is essential for mobile */
+  /* Only when dragging (dnd-dragging class) will touch-action: none be applied */
+  touch-action: pan-y; /* Allow vertical scrolling on mobile - CRITICAL FIX */
+  -webkit-touch-callout: none; /* Disable iOS callout menu */
+  -webkit-user-select: none; /* Disable text selection on iOS */
+  user-select: none; /* Disable text selection */
+  min-height: 60px;
+  /* FIXED: Performance optimizations for smooth, flicker-free dragging */
+  backface-visibility: hidden; /* Prevent flickering */
+  transform: translateZ(0); /* Force hardware acceleration */
+  /* FIXED: will-change will be set to 'transform' only during drag via inline styles */
+  will-change: auto;
+}
+
+/* FIXED: Only block scrolling when actively dragging */
+.player-card.dnd-dragging {
+  touch-action: none !important; /* Block scrolling only during drag */
+  cursor: grabbing !important;
+}
+
+/* FIXED: Change cursor to grabbing when actively dragging, but don't block scroll */
+.player-card:active:not(.dnd-dragging) {
+  /* Allow scrolling even when card is active (touched) */
+  touch-action: pan-y;
+}
+
+/* Position badge - shown on both mobile and desktop */
+.player-position {
+  display: inline-flex;
+  position: static;
+  transform: none;
+  left: auto;
+  font-weight: 700;
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1;
+  align-items: center;
+  min-width: 24px;
+  margin-right: 8px; /* visual gap between # and avatar */
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+/* Only apply hover effects to ranking player cards, not consensus cards */
+/* Disable hover effects on mobile/touch devices to prevent interference with scrolling */
+@media (hover: hover) and (pointer: fine) {
+  .player-card:hover:not(.consensus-card) {
+    box-shadow: 0 8px 40px 0 #f9731655, 0 2px 12px 0 rgba(0,0,0,0.12);
+    transform: translateY(-3px) scale(1.015);
+    border: 1.5px solid #ec489999;
+  }
+}
+
+.player-avatar {
+  flex-shrink: 0;
+}
+
+/* Square avatar with subtle rounding to match reference */
+.avatar-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-placeholder {
+  width: 50px;
+  height: 50px;
+  background: #6c757d;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.player-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.players-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.player-team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.team-abbr {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.team-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-left: 6px;
+  display: inline-block;
+}
+
+.player-rank {
+  font-size: 13px;
+  color: #a3a3a3;
+  font-weight: 500;
+  margin-left: 0;
+}
+
+.player-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 90px;
+}
+
+.consensus-score {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0;
+}
+
+.action-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.action-btn svg,
+.action-btn * {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 16px;
+  display: block;
+  color: inherit;
+  fill: currentColor;
+}
+
+.player-card {
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.player-avatar {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.player-avatar-lft {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.player-info .players-name {
+  font-size: 16px;
+  margin: 0 0 3px;
+  line-height: 1.2;
+}
+
+.player-info .player-team {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1;
+}
+
+.action-btn {
+  padding: 0;
+}
+
+.action-btn svg, .action-btn * {
+  width: 10px !important;
+    height: 10px !important;
+}
+
+.action-buttons {
+  gap: 10px;
+}
+
+.ranking-header,
+.tier-section {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.ranking-header {
+  margin: 10px auto 30px;
+  position: relative;
+}
+
+.consensus-col .column-title {
+  justify-content: flex-start;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.desktop-action-btn.submit-btn {
+  border-radius: 5px;
+  padding: 12px 15px;
+  color: #5B91D7;
+  background-color: #070A37;
+}
+
+.players-list {
+  overflow: unset;
+  gap: 10px;
+}
+
+
+/* Desktop dual column layout */
+@media (min-width: 992px) {
+  .ranking-container {
+    max-width: 1600px;
+    padding: 0 24px;
+  }
+  
+  .ranking-header {
+    max-width: none;
+    margin: 10px 0 5px 0;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  
+  /* Desktop Controls */
+  .desktop-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .desktop-toggle {
+    display: flex;
+    align-items: center;
+  }
+  
+  .desktop-submit-btn {
+    background: #6b7280;
+    border: none;
+    color: #9ca3af;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: not-allowed;
+    transition: all 0.3s ease;
+  }
+  
+  .desktop-submit-btn.active {
+    background: #3b82f6;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .desktop-submit-btn.active:hover {
+    background: #2563eb;
+  }
+
+  .desktop-action-btn.submit-btn.submitted {
+    background: #0B113F;
+    color: #fff;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* LIVE indicator styling */
+  .live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    animation: livePulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes livePulse {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .live-text {
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  /* Ensure LIVE indicator is visible and properly aligned */
+  .desktop-action-btn.submit-btn.submitted .live-indicator {
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Return indicator styles */
+  .return-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .return-indicator svg {
+    color: #fff;
+  }
+
+  .return-text {
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .desktop-action-btn.submit-btn.submitted .return-indicator {
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Return button state - for previous periods */
+  .desktop-action-btn.submit-btn.return {
+    background: #0B113F;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .desktop-action-btn.submit-btn.return:hover {
+    background: #151a4a;
+  }
+
+  /* New Action Buttons */
+  .desktop-action-btn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 8px;
+  }
+
+  /* Mobile Action Buttons */
+  .mobile-action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .mobile-action-btn {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-action-btn.submit-btn {
+    background: #6b7280;
+    color: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  .mobile-action-btn.submit-btn.active {
+    background: #3b82f6;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .mobile-action-btn.submit-btn.active:hover {
+    background: #2563eb;
+  }
+
+  .mobile-action-btn.share-btn {
+    background: #10b981;
+    color: #fff;
+  }
+
+  .mobile-action-btn.share-btn:hover {
+    background: #059669;
+  }
+
+  
+  .ranking-main.dual-columns {
+    display: grid;
+    grid-template-columns: 15% 85%;
+    gap: 12px;
+    align-items: stretch;
+    height: 100%;
+    /* Webview optimizations */
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0); /* Force hardware acceleration */
+  }
+  
+  .ranking-main .column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    min-height: 0; /* Allow flex item to shrink below content size */
+    /* Webview optimizations */
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0); /* Force hardware acceleration */
+  }
+  
+  /* Left column (sidebar) - darker background */
+  .consensus-col {
+    border-radius: 12px;
+    padding: 0 20px 20px 20px;
+    margin-right: 0;
+    overflow: hidden;
+  }
+  
+  .consensus-col .column-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    padding-bottom: 60px; /* Significantly increased bottom padding to ensure last tier is fully visible */
+    /* Hide scrollbar */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    /* Smooth scrolling for webview */
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  .consensus-col .column-content::-webkit-scrollbar { 
+    display: none; /* WebKit browsers */
+  }
+  
+  /* Right column (main content) */
+  .myrank-col {
+    background: transparent;
+    padding: 0 0 20px 0; /* Add bottom padding to match consensus column */
+    overflow: hidden;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .myrank-col .column-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    padding-bottom: 120px; /* Significantly increased bottom padding to ensure last tier is fully visible */
+    /* Hide scrollbar */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    /* Smooth scrolling for webview */
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  .myrank-col .column-content::-webkit-scrollbar { 
+    display: none; /* WebKit browsers */
+  }
+  
+  .ranking-main .column .tier-section {
+    max-width: 100%;
+    margin: 0 0 16px 0;
+  }
+  
+  /* Ensure last tier in desktop columns has proper spacing */
+  .ranking-main .column .tier-section:last-child {
+    margin-bottom: 80px; /* Extra spacing for desktop columns to ensure full visibility */
+  }
+  
+  /* Ensure last player card in each tier has extra bottom spacing for ranking section */
+  .myrank-col .players-list > div:last-child {
+    margin-bottom: 20px;
+  }
+  /* Additional bottom spacing for ranking section last tier */
+  .myrank-col .tier-section:last-child {
+    margin-bottom: 100px; /* Extra spacing specifically for ranking section */
+  }
+  
+  /* Additional bottom spacing for consensus section last tier */
+  .consensus-col .tier-section:last-child {
+    margin-bottom: 100px; /* Extra spacing specifically for consensus section */
+  }
+  
+  .ranking-main .column-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    padding: 0;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    height: 43px;
+    justify-content: flex-start;
+  }
+
+  .consensus-col .column-title {
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+
+  /* Align Tier Rankings header row with controls */
+  .myrank-col .column-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 10px 0;
+    text-align: center;
+  }
+
+  .user-tier-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .changes-saved-subtitle {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    margin: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .myrank-col .column-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  /* Right column player cards in fixed-width grid layout - 4 cards per row */
+  .myrank-col .players-list {
+    gap: 0;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    margin: -4px;
+    margin-bottom: 0;
+  }
+
+  .myrank-col .players-list > div {
+    width: 25%;
+    padding: 4px;
+  }
+  
+  /* Left column player cards in vertical list */
+  .consensus-col .players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  /* Left column tier headers - simpler style */
+  .consensus-col .tier-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .consensus-col .tier-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .consensus-col .tier-number {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  
+  .consensus-col .tier-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+  }
+  
+  .consensus-col .player-count {
+    display: none;
+  }
+  
+  /* Right column tier headers - more prominent style */
+  .myrank-col .tier-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .myrank-col .tier-number {
+    justify-self: start;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .myrank-col .tier-name {
+    justify-self: center;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .myrank-col .reorder-btn {
+    justify-self: end;
+  }
+  
+  /* Right column player cards - compact grid style */
+  .myrank-col .player-card {
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 12px;
+    min-height: auto;
+    background: #1a1f3a;
+    border: 1.5px solid #f9731633;
+    box-shadow: 0 4px 32px 0 rgba(36, 99, 235, 0.18);
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden; /* Prevent content from overflowing */
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Disable hover effects on mobile/touch devices */
+  @media (hover: hover) and (pointer: fine) {
+    .myrank-col .player-card:hover {
+      box-shadow: 0 8px 40px 0 #f9731655, 0 2px 12px 0 rgba(0,0,0,0.12);
+      transform: translateY(-3px) scale(1.015);
+      border: 1.5px solid #ec489999;
+    }
+  }
+  
+  .myrank-col .player-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  .myrank-col .avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+  
+  .myrank-col .avatar-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+  
+  .myrank-col .player-avatar-lft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .myrank-col .players-name {
+    font-size: 12px;
+    font-weight: 600;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+  }
+  
+  .myrank-col .team-abbr {
+    font-size: 11px;
+  }
+  
+  .myrank-col .team-indicator {
+    width: 10px;
+    height: 10px;
+    margin-left: 4px;
+  }
+  
+  .myrank-col .consensus-score {
+    font-size: 10px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: nowrap;
+    margin-left: 2px;
+  }
+  
+  .myrank-col .player-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+    min-width: 60px;
+  }
+  
+  .myrank-col .action-btn {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .myrank-col .action-btn svg {
+    width: 8px;
+    height: 8px;
+  }
+  
+  /* Left column player cards - vertical list style */
+  .consensus-col .player-card {
+    padding: 12px 16px;
+    gap: 12px;
+    border-radius: 12px;
+    min-height: auto;
+    background: #1a1f3a;
+    border: 1.5px solid #f9731633;
+    box-shadow: 0 4px 32px 0 rgba(36, 99, 235, 0.18);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    /* FIXED: Consensus cards are view-only, always allow scrolling */
+    touch-action: pan-y !important; /* Always allow vertical scrolling */
+  }
+  
+  .consensus-col .player-avatar-lft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  /* Consensus cards should not have hover effects - view only */
+  /* .consensus-col .player-card:hover {
+    box-shadow: 0 8px 40px 0 #f9731655, 0 2px 12px 0 rgba(0,0,0,0.12);
+    transform: translateY(-3px) scale(1.015);
+    border: 1.5px solid #ec489999;
+  } */
+  
+  .consensus-col .player-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  .consensus-col .avatar-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+  }
+  
+  .consensus-col .avatar-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+  }
+  
+  .consensus-col .players-name {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  }
+  
+  .consensus-col .team-abbr {
+    font-size: 12px;
+  }
+  
+  .consensus-col .player-rank {
+    font-size: 11px;
+    margin-left: 4px;
+  }
+  
+  .consensus-col .team-indicator {
+    width: 10px;
+    height: 10px;
+    margin-left: 4px;
+  }
+  
+  .consensus-col .consensus-score {
+    font-size: 12px;
+  }
+  
+  .consensus-col .player-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+    min-width: 80px;
+  }
+
+  .ranking-header {
+    flex-direction: column;
+  }
+
+  .header-center {
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    left: unset;
+    transform: translateX(0);
+    gap: 30px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* Responsive Design - Desktop/Laptop Optimizations */
+
+/* Small Laptops (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .ranking-container {
+    max-width: 1400px;
+    padding: 0 20px;
+  }
+  
+  .ranking-main.dual-columns {
+    grid-template-columns: 22% 78%;
+    gap: 12px;
+  }
+  
+  .myrank-col .tier-header {
+    padding: 10px 14px;
+  }
+  
+  .myrank-col .player-card {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  
+  .myrank-col .players-name {
+    font-size: 11px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    text-align: left;
+  }
+  
+  .myrank-col .team-abbr {
+    font-size: 9px;
+  }
+  
+  .myrank-col .player-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .myrank-col .avatar-img {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .myrank-col .avatar-placeholder {
+    width: 40px;
+    height: 40px;
+  }
+  
+  /* Consensus column styling for small laptops */
+  .consensus-col .player-card {
+    padding: 10px 12px;
+    gap: 8px;
+    min-width: 0;
+    overflow: visible;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .consensus-col .player-avatar-lft {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .consensus-col .player-actions {
+    flex-shrink: 0;
+    min-width: 80px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .consensus-col .consensus-score {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: unset;
+    text-align: right;
+  }
+  
+  .consensus-col .players-name {
+    font-size: 13px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+}
+
+/* Medium Laptops (1200px - 1399px) */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .ranking-container {
+    max-width: 1500px;
+    padding: 0 24px;
+  }
+  
+  .ranking-main.dual-columns {
+    grid-template-columns: 22% 78%;
+    gap: 0px;
+  }
+  
+  /* Consensus column styling for medium laptops */
+  .consensus-col .player-card {
+    padding: 12px 14px;
+    gap: 10px;
+    min-width: 0;
+    overflow: visible;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .consensus-col .player-avatar-lft {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .consensus-col .player-actions {
+    flex-shrink: 0;
+    min-width: 85px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .consensus-col .consensus-score {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: unset;
+    text-align: right;
+  }
+  
+  .consensus-col .players-name {
+    font-size: 14px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+  
+  .edit-toggle {
+    left: calc(50vw + 400px);
+  }
+}
+
+/* Large Laptops (1400px - 1599px) */
+@media (min-width: 1400px) and (max-width: 1599px) {
+  .ranking-container {
+    max-width: 1700px;
+    padding: 0 32px;
+  }
+  
+  .ranking-main.dual-columns {
+    grid-template-columns: 25% 75%;
+    gap: 0px;
+  }
+  
+  .myrank-col .tier-header {
+    padding: 12px 16px;
+  }
+  
+  .myrank-col .player-card {
+    padding: 12px 13px;
+    gap: 3px;
+  }
+  
+  .myrank-col .players-name {
+    font-size: 12px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    text-align: left;
+  }
+  
+  .myrank-col .team-abbr {
+    font-size: 10px;
+  }
+  
+  .myrank-col .player-avatar {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .myrank-col .avatar-img {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .myrank-col .avatar-placeholder {
+    width: 42px;
+    height: 42px;
+  }
+  
+  /* Consensus column styling for large laptops */
+  .consensus-col .player-card {
+    padding: 14px 16px;
+    gap: 12px;
+    min-width: 0;
+    overflow: visible;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .consensus-col .player-avatar-lft {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .consensus-col .player-actions {
+    flex-shrink: 0;
+    min-width: 90px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .consensus-col .consensus-score {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: unset;
+    text-align: right;
+  }
+  
+  .consensus-col .players-name {
+    font-size: 15px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+}
+
+/* Large Desktops (1600px+) */
+@media (min-width: 1600px) {
+  .ranking-container {
+    max-width: 1800px;
+    padding: 0 40px;
+  }
+  
+  .ranking-main.dual-columns {
+    grid-template-columns: 25% 75%;
+    gap: 0px;
+  }
+  
+  .myrank-col .tier-header {
+    padding: 12px 16px;
+  }
+  
+  .myrank-col .player-card {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  
+  .myrank-col .players-name {
+    font-size: 13px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    text-align: left;
+  }
+  
+  .myrank-col .team-abbr {
+    font-size: 11px;
+  }
+  
+  .myrank-col .player-avatar {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .myrank-col .avatar-img {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .myrank-col .avatar-placeholder {
+    width: 44px;
+    height: 44px;
+  }
+  
+  /* Consensus column styling for large desktops */
+  .consensus-col .player-card {
+    padding: 16px 18px;
+    gap: 14px;
+    min-width: 0;
+    overflow: visible;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .consensus-col .player-avatar-lft {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .consensus-col .player-actions {
+    flex-shrink: 0;
+    min-width: 95px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .consensus-col .consensus-score {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: unset;
+    text-align: right;
+  }
+  
+  .consensus-col .players-name {
+    font-size: 16px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+  
+  .edit-toggle {
+    left: calc(50vw + 500px);
+  }
+}
+
+@media(max-width: 1366px) {
+  .player-avatar-lft {
+    gap: 7px;
+  }
+
+  .myrank-col .player-avatar {
+    width: 30px;
+    height: 30px;
+}
+.myrank-col .player-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+}
+
+/* Tablet Landscape (769px - 991px) */
+@media (min-width: 769px) and (max-width: 991px) {
+  .ranking-container {
+    max-width: 100%;
+    padding: 0 16px;
+    padding-bottom: 120px; /* Increased bottom padding to ensure last tier is fully visible on tablet */
+  }
+  
+  .ranking-main.dual-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .consensus-col {
+    order: 2;
+  }
+  
+  .myrank-col {
+    order: 1;
+  }
+  
+  .ranking-main .column-title {
+    font-size: 16px;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    height: 40px; /* Slightly smaller height for tablet */
+  }
+  
+  .myrank-col .tier-header {
+    padding: 12px 16px;
+  }
+  
+  .myrank-col .player-card {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ranking-container {
+    padding: 0 8px;
+    margin-bottom: 16px;
+    padding-bottom: 120px; /* Increased bottom padding to ensure last tier is fully visible on mobile */
+    touch-action: pan-y; /* Allow vertical scrolling on mobile */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  }
+  
+  
+  .ranking-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap; /* keep single line like reference */
+  }
+  
+  /* Increase player image size on mobile */
+  .player-avatar {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .avatar-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+  }
+  
+  .avatar-placeholder {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+  }
+  
+  /* Adjust spacing for larger images */
+  .player-avatar-lft {
+    gap: 18px;
+  }
+  
+  .header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  
+  .edit-toggle {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+  
+  .toggle-switch {
+    width: 110px;
+    height: 36px;
+  }
+  
+  .toggle-knob {
+    width: 51px;
+    height: 28px;
+  }
+  
+  .toggle-knob.view-mode {
+    transform: translateX(51px);
+  }
+  
+  .view-selection {
+    flex-direction: row;
+    gap: 4px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .view-btn {
+    min-width: 80px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  
+  .view-btn.submit-btn {
+    margin-left: 0;
+  }
+  
+  .tier-header {
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .tier-info {
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  .player-card {
+    padding: 12px; /* let the position label take natural space */
+    gap: 12px;
+    /* FIXED: CRITICAL - Allow scrolling by default, only block when dragging */
+    /* touch-action: pan-y allows vertical scrolling, which is essential for mobile */
+    touch-action: pan-y; /* Allow vertical scrolling on mobile - CRITICAL FIX */
+    -webkit-touch-callout: none; /* Disable iOS callout menu */
+    -webkit-user-select: none; /* Disable text selection on iOS */
+    user-select: none; /* Disable text selection */
+  }
+  
+  /* FIXED: Only block scrolling when actively dragging on mobile */
+  .player-card.dnd-dragging {
+    touch-action: none !important; /* Block scrolling only during drag */
+  }
+  
+  /* FIXED: Allow scrolling even when card is active (touched) */
+  .player-card:active:not(.dnd-dragging) {
+    touch-action: pan-y;
+  }
+
+  .player-position {
+    display: inline-flex;
+    position: static;
+    transform: none;
+    left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    align-items: center;
+    min-width: 24px;
+    margin-right: 8px; /* visual gap between # and avatar */
+  }
+  
+  
+  .players-name {
+    font-size: 14px;
+  }
+  
+  .team-abbr {
+    font-size: 12px;
+  }
+  
+  .player-rank {
+    font-size: 12px;
+  }
+  
+  .consensus-score {
+    font-size: 12px;
+  }
+  
+  .action-btn {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .action-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .header-right {
+    width: 100%;
+  }
+
+  /* Mobile lock info below header */
+  .mobile-lock-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    margin: 8px 0 12px;
+    padding: 0 8px;
+  }
+
+  .mobile-lock-text {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #fff;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .mobile-lock-timer {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+  }
+
+  /* Mobile view tabs and actions row */
+  .mobile-view-actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 16px 0;
+    padding: 0 8px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .mobile-action-buttons {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .mobile-action-btn.share-btn {
+    background: #0B113F;
+    color: #6FB6FF;
+    padding: 6px 8px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+
+  .mobile-action-btn.submit-btn {
+    background: #0B113F;
+    color: #6FB6FF;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  }
+
+  .mobile-action-btn.submit-btn.disabled {
+    opacity: 0.6;
+  }
+
+  .mobile-action-btn.submit-btn.submitted {
+    background: #0B113F;
+    color: #fff;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Mobile LIVE indicator styling */
+  .mobile-live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mobile-live-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    animation: livePulse 1.5s ease-in-out infinite;
+  }
+
+  .mobile-live-text {
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  /* Ensure mobile LIVE indicator is visible and properly aligned */
+  .mobile-action-btn.submit-btn.submitted .mobile-live-indicator {
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Mobile return indicator styles */
+  .mobile-return-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mobile-return-indicator svg {
+    color: #fff;
+  }
+
+  .mobile-return-text {
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .mobile-action-btn.submit-btn.submitted .mobile-return-indicator {
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Mobile return button state - for previous periods */
+  .mobile-action-btn.submit-btn.return {
+    background: #0B113F;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-action-btn.submit-btn.return:hover {
+    background: #151a4a;
+  }
+
+  /* Mobile content header */
+  .mobile-content-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0 0 16px 0;
+    padding: 0 8px;
+    text-align: center;
+  }
+
+  .mobile-user-tier-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .mobile-changes-saved-subtitle {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    margin: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .mobile-consensus-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+    font-style: italic;
+  }
+
+  /* View buttons visual tweaks for mobile */
+  .mobile-view-actions-row .view-selection {
+    display: flex;
+    gap: 6px;
+    padding: 0;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .mobile-view-actions-row .view-btn {
+    border-radius: 24px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 90px;
+    max-width: 120px;
+    flex: 1 1 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .mobile-view-actions-row .view-btn.active {
+    background: #007bff;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  }
+
+  .mobile-view-actions-row .view-btn:not(.active) {
+    background: #343a40;
+    color: #a3a3a3;
+  }
+}
+
+/* Additional responsive adjustments for LIVE indicator */
+@media (max-width: 575px) {
+  .mobile-live-dot {
+    width: 5px;
+    height: 5px;
+  }
+  
+  .mobile-live-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.2px;
+  }
+  
+  /* Ensure tabs stay on same line on small screens */
+  .mobile-view-actions-row {
+    gap: 6px;
+    padding: 0 6px;
+  }
+  
+  .mobile-view-actions-row .view-selection {
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  
+  .mobile-view-actions-row .view-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 80px;
+    max-width: 110px;
+  }
+  
+  .mobile-action-buttons {
+    flex-shrink: 0;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ranking-container {
+    padding: 0 12px;
+  }
+  
+  /* Very small screens: 2 cards per row with smaller gaps */
+  .ranking-title {
+    font-size: 1.3rem;
+  }
+  
+  /* Slightly smaller player images for very small screens */
+  .player-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .avatar-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+  }
+  
+  .avatar-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+  }
+  
+  /* Adjust spacing for smaller images on very small screens */
+  .player-avatar-lft {
+    gap: 15px;
+  }
+  
+  .ranking-header {
+    padding: 0 2px;
+    justify-content: space-between;
+  }
+  
+  .edit-toggle {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+  
+  .toggle-switch {
+    width: 100px;
+    height: 32px;
+  }
+  
+  .toggle-knob {
+    width: 46px;
+    height: 24px;
+  }
+  
+  .toggle-knob.view-mode {
+    transform: translateX(46px);
+  }
+  
+  .toggle-btn {
+    font-size: 11px;
+  }
+  
+  .view-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 70px;
+  }
+  
+  .tier-header {
+    padding: 8px 14px;
+  }
+  
+  .tier-number {
+    font-size: 16px;
+  }
+  
+  .tier-name {
+    font-size: 15px;
+  }
+  
+  .reorder-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .player-card {
+    padding: 10px; /* compact on very small screens */
+    gap: 10px;
+  }
+
+  .player-position {
+    font-size: 11px;
+    min-width: 22px;
+    margin-right: 6px; /* a touch smaller gap on very small screens */
+  }
+  
+  
+  .players-name {
+    font-size: 13px;
+  }
+  
+  .team-abbr {
+    font-size: 11px;
+  }
+  
+  .player-rank {
+    font-size: 11px;
+  }
+  
+  .consensus-score {
+    font-size: 11px;
+  }
+  
+  .action-btn {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .action-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .player-info .players-name {
+    position: relative;
+        top: unset;
+        left: unset;
+        font-size: 13px;
+        margin: 0;
+  }
+
+  .player-avatar-lft {
+    gap: 10px;
+}
+.team-abbr {
+  font-size: 10px;
+}
+.team-indicator {
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+  display: inline-block;
+}
+.player-card {
+  padding: 7px;
+  gap: 10px;
+  border-radius: 9px;
+}
+
+.ranking-header {
+  margin: 10px auto;
+}
+
+.header-center {
+  position: relative;
+}
+
+.player-position  {
+  width: 10%;
+}
+
+.player-avatar-lft {
+  width: auto;
+  flex: 1 1 auto;
+}
+
+.player-actions {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.player-info .players-name {
+  text-align: left;
+}
+
+}
+
+/* Dark theme adjustments */
+@media (prefers-color-scheme: dark) {
+  .ranking-container {
+    /* background: #212529; */
+    margin-top: 30px;
+  }
+  
+  
+  /* .player-card:hover {
+    background: #495057;
+  } */
+  
+  .view-btn {
+    background: #343a40;
+  }
+  
+  .view-btn:hover:not(.active) {
+    background: #495057;
+  }
+  
+  .edit-toggle {
+    background: #343a40;
+  }
+  
+  .action-btn {
+    background: #495057;
+  }
+  
+  .action-btn:hover {
+    background: #6c757d;
+  }
+}
+
+/* Month Selection Popup Styles */
+.month-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.month-popup {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 0;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  animation: popupSlideIn 0.3s ease-out;
+  position: relative;
+}
+
+.month-popup::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+@keyframes popupSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.month-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.month-popup-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.month-popup-close {
+  background: none;
+  border: none;
+  color: #a3a3a3;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.month-popup-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.month-popup-content {
+  padding: 20px 24px 24px;
+  max-height: 60vh;
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+  /* Hide scrollbar */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+.month-popup-content::-webkit-scrollbar { 
+  display: none; /* WebKit browsers */
+}
+
+/* Intro.js theming for Rank tutorial */
+.introjs-overlay {
+  background: rgba(7, 10, 55, 0.85) !important;
+}
+
+.rank-intro-highlight {
+  box-shadow: 0 0 0 2px rgba(111, 182, 255, 0.8), 0 0 0 9999px rgba(7, 10, 55, 0.6) !important;
+  border-radius: 12px !important;
+}
+
+.introjs-tooltip.rank-intro-tooltip {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #fff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  padding: 16px 18px !important;
+}
+
+.introjs-tooltiptext {
+  color: rgba(255,255,255,0.95) !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+.introjs-arrow.top, .introjs-arrow.right, .introjs-arrow.bottom, .introjs-arrow.left {
+  border-color: transparent !important;
+}
+.introjs-arrow.top::after, .introjs-arrow.right::after, .introjs-arrow.bottom::after, .introjs-arrow.left::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  transform: rotate(45deg);
+}
+
+.introjs-bullets ul li a { background: rgba(255,255,255,0.2) !important; }
+.introjs-bullets ul li a.active { background: #6FB6FF !important; box-shadow: 0 0 8px rgba(111, 182, 255, 0.8) !important; }
+
+.introjs-progress {
+  background: rgba(255,255,255,0.15) !important;
+}
+.introjs-progressbar {
+  background: linear-gradient(90deg, #f97316, #6FB6FF) !important;
+}
+
+.introjs-button {
+  background: #0B113F !important;
+  color: #6FB6FF !important;
+  border: 1px solid rgba(111,182,255,0.35) !important;
+  border-radius: 10px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 800 !important;
+}
+.introjs-button:hover { filter: brightness(1.1); }
+.introjs-nextbutton, .introjs-prevbutton { background: #0B113F !important; }
+.introjs-skipbutton { color: rgba(255,255,255,0.7) !important; }
+
+/* Make highlighted targets stand out within our grid */
+.myrank-col .players-list .player-card.rank-intro-highlight,
+.myrank-col .players-list.rank-intro-highlight,
+.consensus-col.rank-intro-highlight,
+#consensus-section.rank-intro-highlight,
+#unrank-tier-section.rank-intro-highlight,
+#myrank-section.rank-intro-highlight {
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.7), 0 0 0 9999px rgba(7, 10, 55, 0.6) !important;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.month-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.month-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(249, 115, 22, 0.3);
+  transform: translateY(-1px);
+}
+
+.month-option.selected {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(147, 51, 234, 0.2) 100%);
+  border-color: rgba(59, 130, 246, 0.6);
+  border-width: 2px;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2), 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.month-option.selected .month-label {
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+.month-option.current {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-color: #f97316;
+  color: #fff;
+}
+
+.month-option.current .month-label {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* When a month is both current and selected (active), use white text for better contrast */
+.month-option.selected.current {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border-color: #f97316;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.3), 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+
+.month-option.selected.current .month-label {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.month-label {
+  flex: 1;
+  text-align: left;
+}
+
+.current-badge {
+  background: #10b981;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive Design for Popup */
+@media (max-width: 768px) {
+  .month-popup {
+    width: 95%;
+    margin: 20px;
+  }
+  
+  .month-popup-header {
+    padding: 16px 20px;
+  }
+  
+  .month-popup-content {
+    padding: 16px 20px 20px;
+  }
+  
+  .month-option {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+}

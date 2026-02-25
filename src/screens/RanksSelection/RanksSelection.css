@@ -1,0 +1,563 @@
+/* Ranks Selection Page Styles */
+.ranks-selection-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100vh;
+  color: #fff;
+}
+
+.ranks-selection-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.ranks-selection-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.ranks-selection-subtitle {
+  font-size: 1.125rem;
+  color: #a3a3a3;
+  margin: 0 0 20px 0;
+  font-weight: 400;
+}
+
+/* View and Filter Controls */
+.ranks-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.view-toggle,
+.filter-toggle {
+  display: flex;
+  gap: 0;
+  background: transparent;
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.view-toggle-btn,
+.filter-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon {
+  flex-shrink: 0;
+}
+
+.btn-text {
+  white-space: nowrap;
+}
+
+.view-toggle-btn.active,
+.filter-toggle-btn.active {
+  background: rgba(59, 130, 246, 0.25);
+  color: #fff;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(59, 130, 246, 0.3),
+    0 0 8px rgba(59, 130, 246, 0.15);
+}
+
+.view-toggle-btn:not(.active),
+.filter-toggle-btn:not(.active) {
+  background: rgba(255, 255, 255, 0.02);
+  color: #fff;
+}
+
+.view-toggle-btn:hover:not(.active),
+.filter-toggle-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+/* Premium Filter Dropdowns */
+.ranks-filters {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a3a3a3;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-icon {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.filter-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.filter-select {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 50%, #1a1f3a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 16px;
+  padding-right: 40px;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #f97316;
+  box-shadow: 0 8px 32px rgba(249, 115, 22, 0.3), 0 0 0 1px rgba(249, 115, 22, 0.2);
+  transform: translateY(-2px);
+}
+
+.filter-select:hover {
+  border-color: rgba(249, 115, 22, 0.4);
+  box-shadow: 0 6px 24px rgba(249, 115, 22, 0.2);
+  transform: translateY(-1px);
+}
+
+.filter-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a3a3a3;
+  font-size: 0.7rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.filter-select:focus + .filter-arrow,
+.filter-select:hover + .filter-arrow {
+  color: #f97316;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.filter-select option {
+  background: #1a1f3a;
+  color: #fff;
+  padding: 12px;
+  border: none;
+}
+
+.ranks-options-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.ranks-options-container.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ranks-options-container.grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.rank-option-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
+  height: 88px;
+  box-sizing: border-box;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rank-option-card.active {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1.5px solid rgba(236, 72, 153, 0.5);
+  box-shadow: 
+    0 2px 12px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(236, 72, 153, 0.2),
+    0 0 12px rgba(236, 72, 153, 0.1);
+}
+
+.rank-option-card.active::before {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  left: -1.5px;
+  right: -1.5px;
+  bottom: -1.5px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(236, 72, 153, 0.1));
+  z-index: -1;
+  opacity: 0.6;
+  filter: blur(2px);
+}
+
+.rank-option-card:hover:not(.coming-soon):not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rank-option-card.active:hover {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(236, 72, 153, 0.6);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(236, 72, 153, 0.25),
+    0 0 16px rgba(236, 72, 153, 0.15);
+}
+
+.rank-option-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+.rank-option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.rank-option-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.rank-option-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  opacity: 1;
+}
+
+.rank-option-card.active .rank-option-icon {
+  opacity: 1;
+}
+
+.sport-icon {
+  font-size: 28px;
+  line-height: 1;
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.rank-option-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.rank-option-card.active .rank-option-title {
+  color: #fff;
+  font-weight: 700;
+}
+
+.rank-option-description {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.rank-option-card.active .rank-option-description {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
+}
+
+.rank-option-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.rank-option-arrow svg {
+  width: 24px;
+  height: 24px;
+}
+
+.rank-option-card.active .rank-option-arrow {
+  color: #fff;
+}
+
+.rank-option-card:hover:not(.coming-soon) .rank-option-arrow {
+  color: #fff;
+  transform: translateX(2px);
+}
+
+/* Coming Soon Styles */
+.rank-option-card.coming-soon {
+  opacity: 0.65;
+  cursor: not-allowed;
+  filter: blur(0.5px);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.rank-option-card.coming-soon:hover {
+  transform: none;
+  opacity: 0.65;
+  filter: blur(0.5px);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rank-option-card.coming-soon .rank-option-title {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 700;
+}
+
+.rank-option-card.coming-soon .rank-option-description {
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 400;
+}
+
+.rank-option-card.coming-soon .rank-option-icon {
+  opacity: 0.4;
+}
+
+.soon-badge {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 767px) {
+  .ranks-selection-subtitle {
+    margin-bottom: 24px;
+  }
+  
+  .ranks-controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .view-toggle {
+    display: flex;
+    gap: 0;
+    justify-content: flex-start;
+  }
+  
+  .filter-toggle {
+    display: flex;
+    gap: 0;
+    justify-content: flex-end;
+  }
+  
+  .view-toggle-btn,
+  .filter-toggle-btn {
+    padding: 10px 14px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  
+  /* Hide text on mobile, show only icons */
+  .btn-text {
+    display: none;
+  }
+  
+  .btn-icon {
+    margin: 0;
+  }
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .ranks-selection-container {
+    padding: 0px 24px;
+  }
+  
+  .ranks-selection-title {
+    font-size: 2rem;
+  }
+  
+  .ranks-filters {
+    gap: 24px;
+  }
+  
+  .filter-group {
+    min-width: 200px;
+  }
+  
+  .ranks-options-container.grid-view {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  
+  .rank-option-card {
+    padding: 20px 22px;
+    height: 96px;
+  }
+  
+  .rank-option-title {
+    font-size: 1.25rem;
+  }
+  
+  .rank-option-description {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ranks-options-container {
+    max-width: 1000px;
+  }
+  
+  .ranks-options-container.grid-view {
+    gap: 20px;
+  }
+  
+  .rank-option-card {
+    padding: 22px 24px;
+    height: 104px;
+  }
+  
+  .rank-option-title {
+    font-size: 1.375rem;
+  }
+  
+  .rank-option-description {
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 767px) {
+  .ranks-selection-container {
+    padding: 16px;
+  }
+  
+  .ranks-selection-header {
+    margin-bottom: 24px;
+  }
+  
+  .ranks-selection-title {
+    font-size: 1.25rem;
+  }
+  
+  .ranks-selection-subtitle {
+    font-size: 1rem;
+  }
+  
+  .ranks-options-container.list-view {
+    gap: 8px;
+  }
+  
+  .ranks-options-container.grid-view {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .rank-option-card {
+    padding: 16px 18px;
+    height: 84px;
+    gap: 12px;
+  }
+  
+  .rank-option-title {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  
+  .rank-option-description {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  
+  .rank-option-league {
+    font-size: 0.7rem;
+    padding: 3px 6px;
+  }
+  
+  .rank-option-arrow {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Right sidebar search (ensure visible white text) */
+.fc-search { display: flex; align-items: center; gap: 10px; border: 1px solid #385084; padding: 10px 12px; border-radius: 6px; color:#c9d1e6; margin-bottom: 16px; }
+.fc-search input { flex: 1; background: transparent; border: none; color:#ffffff; outline: none; caret-color:#ffffff; -webkit-text-fill-color:#ffffff; }
+.fc-right .fc-search input { color:#ffffff !important; -webkit-text-fill-color:#ffffff; }
+.fc-search input::placeholder { color: rgba(255,255,255,0.55); }

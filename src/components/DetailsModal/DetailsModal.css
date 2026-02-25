@@ -1,0 +1,96 @@
+/* DetailsModal.css */
+
+.modal-content-hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.modal-content-hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+
+.modal-card-container {
+  /* Additional responsive styles for mobile */
+  @media (max-width: 768px) {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+}
+
+.modal-card {
+  /* Additional responsive styles for mobile */
+  @media (max-width: 768px) {
+    width: 100% !important;
+    min-width: auto !important;
+    max-width: none !important;
+  }
+}
+
+/* Animation for modal appearance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Apply animation to modal content */
+.modal-content-animate {
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+/* Hover effects for interactive elements */
+.modal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px 0 rgba(249, 115, 22, 0.4) !important;
+}
+
+/* Focus styles for accessibility */
+.modal-close-btn:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+/* Loading state styles */
+.modal-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: #60a5fa;
+  font-size: 1.1rem;
+}
+
+/* Error state styles */
+.modal-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: #ef4444;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Comments scrollbar styling */
+.comments-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.comments-scrollbar::-webkit-scrollbar-track {
+  background: rgba(249, 115, 22, 0.1);
+  border-radius: 3px;
+}
+
+.comments-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+  border-radius: 3px;
+}
+
+.comments-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+} 

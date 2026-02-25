@@ -1,0 +1,357 @@
+.li-comment { display: flex; align-items: flex-start; gap: 8px; position: relative; padding: 4px 0 2px; }
+
+.li-avatar-col {
+  width: 32px;
+  min-width: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.li-avatar-col::before { content: ""; position: absolute; top: 44px; bottom: 0; left: 19px; width: 2px; background: rgba(255,255,255,0.09); }
+
+.li-comment.li-reply .li-avatar-col::before {
+  top: 36px;
+}
+
+.li-avatar {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  max-width: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 11px;
+  overflow: hidden;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.li-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.li-content-col { flex: 1; min-width: 0; }
+
+.li-header { display: flex; align-items: baseline; gap: 6px; line-height: 1; }
+
+.li-name { color: #fff; font-weight: 600; font-size: 13px; }
+.li-dot { color: #a3adba; font-size: 11px; }
+.li-time { color: #a3adba; font-size: 11px; }
+.li-action-right { margin-left: auto; background: none; border: none; color: #94a3b8; cursor: pointer; }
+
+.li-text { color: #e2e8f0; font-size: 13px; line-height: 1.4; margin: 3px 0 1px; }
+
+.li-actions { display: flex; align-items: center; gap: 6px; margin: 1px 0 4px; flex-wrap: nowrap; }
+.li-act { background: none; border: none; color: #8f99a7; font-size: 12px; font-weight: 700; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.li-like.active { color: #70b5f9; }
+.li-act:hover { background: transparent; color: #cfd6de; }
+.li-sep { color: #a3adba; font-size: 12px; }
+.li-dislike { display: none; }
+
+.li-metrics { display: inline-flex; gap: 6px; margin-left: 6px; }
+.li-chip { background: rgba(71,85,105,0.35); color: #cbd5e1; padding: 2px 6px; border-radius: 10px; font-size: 11px; }
+
+.li-toggle-replies { background: none; border: none; color: #8e8e8e; font-size: 11px; padding: 0; margin-top: 3px; cursor: pointer; }
+.li-toggle-replies:hover { color: #fff; }
+
+.li-replies { 
+  margin-top: 4px; 
+  padding-left: 12px; 
+  /* Ensure nested comments don't clip popups */
+  overflow: visible !important;
+  position: relative;
+}
+
+.li-reply .li-avatar { width: 24px; height: 24px; font-size: 10px; }
+
+/* Reply composer bubble */
+.li-avatar.small { width: 24px; height: 24px; font-size: 10px; min-width: 24px; max-width: 24px; }
+.li-reply-composer { display: flex; align-items: flex-start; gap: 5px; margin: 3px 0; }
+.li-reply-bubble {
+  flex: 1;
+  background: #1e293b21;
+  color: var(--color-text, #e5e7eb);
+  border: 1px solid var(--color-border, #334155);
+  border-radius: 8px;
+  padding: 4px 6px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.li-reply-header { 
+  font-weight: 600; 
+  color: var(--color-text, #ffffff); 
+  font-size: 11px;
+  margin-bottom: 2px; 
+  line-height: 1.2;
+}
+.li-reply-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: var(--color-text, #e5e7eb);
+  font-size: 11px;
+  line-height: 1.3;
+  min-height: 18px;
+  padding: 1px 0;
+  margin: 0;
+}
+.li-reply-textarea::placeholder {
+  color: #94a3b8;
+  opacity: 0.7;
+}
+.li-reply-footer { display: flex; align-items: center; justify-content: flex-end; margin-top: 2px; }
+.li-reply-cta { display: flex; align-items: center; gap: 5px; }
+.li-send {
+  background: #0a66c2; /* LinkedIn blue */
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.li-send:hover { background: #004182; }
+
+/* Reaction picker (LinkedIn-style) */
+.li-reaction-wrap { 
+  position: relative; 
+  display: inline-block; 
+  /* Ensure touch targets are large enough */
+  -webkit-tap-highlight-color: transparent;
+}
+.li-reaction-bar {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  background: var(--color-bg-card, #1e293b);
+  color: var(--color-text, #e5e7eb);
+  padding: 8px 10px;
+  border-radius: 24px;
+  border: 1px solid var(--color-border, #334155);
+  box-shadow: 0 10px 26px rgba(2,6,23,0.55), 0 2px 8px rgba(2,6,23,0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  /* Ensure popup is visible on mobile */
+  pointer-events: auto;
+  touch-action: manipulation;
+  /* Ensure popup is not clipped by parent containers */
+  isolation: isolate;
+  /* Horizontal row layout: width-constrained to enable wrapping */
+  /* Each icon is 44px + 8px gap, so ~6 icons per row at 300px width */
+  width: min(300px, calc(100vw - 40px));
+  max-width: min(300px, calc(100vw - 40px));
+  min-width: 200px;
+  /* Prevent vertical expansion - force horizontal wrapping */
+  height: auto;
+  max-height: none;
+}
+.li-react {
+  width: 44px; 
+  height: 44px; 
+  min-width: 44px;
+  max-width: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  border-radius: 50%; 
+  border: none; 
+  cursor: pointer;
+  font-size: 22px; 
+  background: #e5e7eb; 
+  padding: 0; 
+  display: inline-flex;
+  align-items: center; 
+  justify-content: center; 
+  text-align: center;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  line-height: 1;
+  /* Prevent emoji stretching */
+  overflow: hidden;
+  /* Ensure emoji/icon content doesn't stretch */
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+}
+.li-react:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
+.li-react:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.li-react.r-like { background: #d1e9ff; }
+.li-react.r-cele { background: #dff7d6; }
+.li-react.r-support { background: #e9def7; }
+.li-react.r-love { background: #ffd7cc; }
+.li-react.r-insight { background: #ffe4ad; }
+.li-react.r-funny { background: #cfeff5; }
+
+/* Reaction summary (overlapping icons + count) */
+.li-summary { display: inline-flex; align-items: center; gap: 6px; }
+.li-summary-empty { color: #8f99a7; font-weight: 700; }
+.li-sicons { display: inline-flex; align-items: center; }
+.li-sicon { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; border: 2px solid #fff; margin-left: -4px; }
+.li-sicon:first-child { margin-left: 0; }
+.li-sicon.like { background: #60a5fa; }
+.li-sicon.love { background: #ea580c; }
+.li-sicon.insightful { background: #facc15; }
+.li-sicon.celebrate { background: #86efac; }
+.li-sicon.support { background: #c4b5fd; }
+.li-sicon.funny { background: #67e8f9; }
+.li-scount { color: #cbd5e1; font-weight: 600; font-size: 14px; }
+
+/* Responsive tweaks */
+@media (max-width: 575px) {
+  /* Reduce avatar column width on mobile to prevent stretching */
+  .li-avatar-col {
+    width: 28px;
+    min-width: 28px;
+    flex-shrink: 0;
+  }
+  .li-avatar { 
+    width: 24px; 
+    height: 24px; 
+    min-width: 24px;
+    max-width: 24px;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+  /* Reduce gap between avatar and content on mobile */
+  .li-comment {
+    gap: 6px;
+    padding: 3px 0 1px;
+  }
+  .li-name { font-size: 12px; }
+  .li-text { font-size: 12px; line-height: 1.3; }
+  .li-actions { gap: 4px; margin: 1px 0 3px; }
+  .li-reaction-bar { 
+    bottom: 34px;
+    /* Ensure popup appears above everything on mobile */
+    z-index: 9999;
+    /* Keep absolute positioning but ensure it's visible */
+    position: absolute;
+    /* Adjust positioning for better mobile visibility */
+    left: -45px;;
+    /* Width-constrained to enable horizontal wrapping */
+    /* Each icon is 40px + 6px gap on mobile, so ~4-5 icons per row */
+    width: min(250px, calc(100vw - 32px));
+    max-width: min(250px, calc(100vw - 32px));
+    min-width: 180px;
+    /* Horizontal row layout: force horizontal wrapping, never vertical */
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    /* Prevent vertical expansion */
+    height: auto;
+    max-height: none;
+    /* Ensure popup is above other elements */
+    will-change: transform;
+    /* Reduce padding on mobile for more compact look */
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  /* Smaller reaction buttons on mobile to prevent stretching */
+  .li-react {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    min-width: 40px;
+    max-width: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    /* Prevent emoji/icon stretching */
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  /* Ensure emoji doesn't stretch inside button */
+  .li-react > * {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    line-height: 1;
+  }
+  /* Ensure reaction wrap doesn't clip popup */
+  .li-reaction-wrap {
+    overflow: visible !important;
+    z-index: 9998;
+  }
+  /* Ensure parent containers don't clip */
+  .li-actions {
+    overflow: visible !important;
+    position: relative;
+    z-index: 1;
+  }
+  /* Ensure comment container doesn't clip */
+  .li-comment {
+    overflow: visible !important;
+  }
+  .li-content-col {
+    overflow: visible !important;
+  }
+  /* Ensure nested replies don't clip popups */
+  .li-replies {
+    overflow: visible !important;
+    position: relative;
+  }
+  /* For nested replies, adjust popup position if needed */
+  .li-reply .li-reaction-bar {
+    /* Position above on mobile for nested comments to avoid clipping */
+    bottom: auto;
+    top: -60px;
+    /* Maintain horizontal row layout with width constraint */
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    width: min(250px, calc(100vw - 32px));
+    max-width: min(250px, calc(100vw - 32px));
+    min-width: 180px;
+    height: auto;
+    max-height: none;
+  }
+  /* Smaller avatar for nested replies on mobile */
+  .li-reply .li-avatar {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    max-width: 20px;
+    font-size: 9px;
+  }
+  .li-reply .li-avatar-col {
+    width: 24px;
+    min-width: 24px;
+  }
+  .li-replies {
+    margin-top: 3px;
+    padding-left: 10px;
+  }
+  /* Ensure engagement bar containers don't clip on mobile */
+  .global-engagement-bar,
+  .engagement-item,
+  .engagement-left,
+  .engagement-right {
+    overflow: visible !important;
+  }
+}
+
+

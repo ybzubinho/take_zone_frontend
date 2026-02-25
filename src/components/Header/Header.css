@@ -1,0 +1,425 @@
+.header {
+  position: relative;
+  left: 0;
+  width: 100vw;
+  z-index: 3000;
+  background: linear-gradient(135deg, #181c23 0%, #1e293b 100%);
+  color: #fff;
+  box-shadow: 0 8px 32px 0 rgba(249, 115, 22, 0.15);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.1);
+  margin-top: 0;
+  padding: 16px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.header__container {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 32px;
+}
+
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.header__back-button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.header__back-button:hover {
+  background: rgba(249, 115, 22, 0.1);
+}
+
+@media (max-width: 768px) {
+  .header__back-button {
+    padding: 6px;
+  }
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.2s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.header__logo:hover {
+  transform: translateY(-1px);
+}
+
+.header__icon {
+  background: linear-gradient(135deg, #23272f 0%, #1e293b 100%);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  box-shadow: 0 4px 16px 0 rgba(249, 115, 22, 0.1);
+  transition: all 0.3s ease;
+}
+
+.header__icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px 0 rgba(249, 115, 22, 0.2);
+}
+
+.header__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.header__title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #fff;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #fff 0%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header__title-accent {
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+}
+
+.header__subtitle {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.header__accent-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #f97316 20%, #ec4899 80%, transparent 100%);
+  opacity: 0.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 0;
+    justify-content: flex-start;
+  }
+  
+  .header__container {
+    padding: 0 16px;
+  }
+  
+  .header__brand {
+    max-width: 72vw;
+  }
+  
+  .header__title {
+    font-size: 1.15rem;
+  }
+  
+  .header__subtitle {
+    font-size: 0.74rem;
+  }
+  
+  .header__signin-button {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header__container {
+    padding: 0 12px;
+  }
+  
+  .header__logo {
+    gap: 12px;
+  }
+  
+  .header__icon {
+    padding: 8px;
+    border-radius: 12px;
+  }
+  
+  .header__title {
+    font-size: 1.05rem;
+  }
+  
+  .header__subtitle {
+    font-size: 0.72rem;
+    max-width: 78vw;
+    text-align: left;
+  }
+  
+  .header__signin-button {
+    padding: 8px 16px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+}
+
+/* Profile Menu Styles */
+.header__right {
+  margin-left: auto;
+  padding-right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.header__signin-button {
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+  border: none;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px 0 rgba(249, 115, 22, 0.2);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.header__signin-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px 0 rgba(249, 115, 22, 0.3);
+  background: linear-gradient(135deg, #ea580c 0%, #db2777 100%);
+}
+
+.header__signin-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px 0 rgba(249, 115, 22, 0.2);
+}
+
+.profile-menu {
+  position: relative;
+}
+
+.profile-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.profile-icon:hover {
+  background: rgba(249, 115, 22, 0.1);
+  color: #f97316;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 12px;
+  background: #1e293b;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(249, 115, 22, 0.15);
+  min-width: 180px;
+  z-index: 3000;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.profile-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.profile-dropdown button:hover {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+  color: #f97316;
+}
+
+.profile-dropdown button:not(:last-child) {
+  border-bottom: 1px solid rgba(249, 115, 22, 0.1);
+}
+
+/* Profile Avatar and Name Styles */
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: inherit;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Web view - larger header username font size */
+@media (min-width: 576px) {
+  .profile-name {
+    font-size: 18px;
+    font-weight: 600;
+    max-width: 150px;
+  }
+}
+
+
+/* Profile Info in Dropdown */
+.profile-info {
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(249, 115, 22, 0.1);
+  margin-bottom: 8px;
+}
+
+.profile-info-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 2px;
+}
+
+.profile-info-email {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Dropdown Divider */
+.dropdown-divider {
+  border: none;
+  height: 1px;
+  background: rgba(249, 115, 22, 0.1);
+  margin: 8px 0;
+}
+
+/* Sign Out Button */
+.signout-button {
+  color: #ef4444 !important;
+}
+
+.signout-button:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #fca5a5 !important;
+}
+
+/* Sign-in Dropdown Styles */
+.signin-container {
+  position: relative;
+}
+
+.signin-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 12px;
+  background: #1e293b;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(249, 115, 22, 0.15);
+  min-width: 320px;
+  z-index: 3000;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  backdrop-filter: blur(20px);
+  animation: dropdownFadeIn 0.3s ease;
+}
+
+.signin-dropdown-content {
+  padding: 20px;
+}
+
+.signin-dropdown-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.signin-dropdown-header h3 {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.signin-dropdown-header p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 0;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

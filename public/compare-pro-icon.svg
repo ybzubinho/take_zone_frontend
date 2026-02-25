@@ -1,0 +1,54 @@
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="iconFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Main shield background -->
+  <path 
+    d="M12 2L20 6v6c0 5.5-3.8 10.7-8 12-4.2-1.3-8-6.5-8-12V6l8-4z" 
+    fill="url(#iconBg)" 
+    stroke="rgba(255,255,255,0.2)" 
+    stroke-width="0.5"
+  />
+  
+  <!-- Player 1 -->
+  <circle cx="8" cy="10" r="1.5" fill="url(#iconFill)"/>
+  <rect x="7" y="11.5" width="2" height="3" rx="1" fill="url(#iconFill)"/>
+  
+  <!-- Player 2 -->
+  <circle cx="16" cy="10" r="1.5" fill="url(#iconFill)"/>
+  <rect x="15" y="11.5" width="2" height="3" rx="1" fill="url(#iconFill)"/>
+  
+  <!-- Comparison line -->
+  <line x1="10" y1="13" x2="14" y2="13" stroke="url(#iconFill)" stroke-width="1" stroke-linecap="round"/>
+  
+  <!-- Comparison arrows -->
+  <path d="M11 12l1 1-1 1" stroke="url(#iconFill)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 12l-1 1 1 1" stroke="url(#iconFill)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Stats bars -->
+  <rect x="6" y="16" width="1" height="2" rx="0.5" fill="url(#iconFill)" opacity="0.8"/>
+  <rect x="8" y="16" width="1" height="3" rx="0.5" fill="url(#iconFill)" opacity="0.9"/>
+  <rect x="10" y="16" width="1" height="1.5" rx="0.5" fill="url(#iconFill)" opacity="0.7"/>
+  <rect x="12" y="16" width="1" height="2.5" rx="0.5" fill="url(#iconFill)" opacity="0.9"/>
+  <rect x="14" y="16" width="1" height="2" rx="0.5" fill="url(#iconFill)" opacity="0.8"/>
+  <rect x="16" y="16" width="1" height="3.5" rx="0.5" fill="url(#iconFill)" opacity="0.9"/>
+  
+  <!-- Pro badge -->
+  <circle cx="12" cy="6" r="1" fill="#22c55e" opacity="0.9"/>
+  <text x="12" y="6.5" text-anchor="middle" font-size="0.8" fill="white" font-weight="bold">P</text>
+</svg> 
